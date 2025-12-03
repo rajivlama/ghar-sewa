@@ -6,11 +6,12 @@ import { authOptions } from '@/lib/auth';
 import { UserRole } from '@/types';
 
 // GET single service
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     await dbConnect();
 
-    const service = await Service.findById(params.id);
+    const { id } = await params;
+    const service = await Service.findById(id);
 
     if (!service) {
       return NextResponse.json(
@@ -33,7 +34,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 }
 
 // PUT update service (Admin only)
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -46,9 +47,10 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 
     await dbConnect();
 
+    const { id } = await params;
     const data = await req.json();
 
-    const service = await Service.findByIdAndUpdate(params.id, data, {
+    const service = await Service.findByIdAndUpdate(id, data, {
       new: true,
       runValidators: true,
     });
@@ -75,7 +77,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 }
 
 // DELETE service (Admin only)
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -88,7 +90,8 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
 
     await dbConnect();
 
-    const service = await Service.findByIdAndDelete(params.id);
+    const { id } = await params;
+    const service = await Service.findByIdAndDelete(id);
 
     if (!service) {
       return NextResponse.json(

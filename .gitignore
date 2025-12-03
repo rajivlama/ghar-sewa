@@ -27,6 +27,9 @@ yarn-error.log*
 # local env files
 .env*.local
 .env
+.env.local
+# allow .env.example to be committed
+!.env.example
 
 # vercel
 .vercel

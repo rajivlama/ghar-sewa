@@ -9,7 +9,7 @@ import { BookingStatus, WarrantyStatus } from '@/types';
 import { calculateWarrantyExpiry } from '@/lib/utils';
 
 // GET single booking
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -22,7 +22,8 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 
     await dbConnect();
 
-    const booking = await Booking.findById(params.id)
+    const { id } = await params;
+    const booking = await Booking.findById(id)
       .populate('customerId', 'name email phone avatar')
       .populate('taskerId', 'name email phone avatar')
       .populate('serviceId');
@@ -48,7 +49,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 }
 
 // PUT update booking status
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -61,9 +62,10 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 
     await dbConnect();
 
+    const { id } = await params;
     const { status, taskerId } = await req.json();
 
-    const booking = await Booking.findById(params.id).populate('serviceId');
+    const booking = await Booking.findById(id).populate('serviceId');
 
     if (!booking) {
       return NextResponse.json(

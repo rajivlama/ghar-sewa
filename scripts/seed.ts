@@ -1,9 +1,13 @@
+import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import User from '../models/User';
 import Service from '../models/Service';
 import CustomerProfile from '../models/CustomerProfile';
 import TaskerProfile from '../models/TaskerProfile';
 import { UserRole, ServiceCategory, VerificationStatus } from '../types';
+
+// Load environment variables from .env.local
+dotenv.config({ path: '.env.local' });
 
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/gharsewa';
 
@@ -13,12 +17,15 @@ async function seed() {
     await mongoose.connect(MONGODB_URI);
     console.log('✅ Connected to MongoDB');
 
-    // Clear existing data
-    await User.deleteMany({});
-    await Service.deleteMany({});
-    await CustomerProfile.deleteMany({});
-    await TaskerProfile.deleteMany({});
-    console.log('🗑️  Cleared existing data');
+    // Drop collections to remove old indexes
+    const db = mongoose.connection.db;
+    if (db) {
+      await db.collection('users').drop().catch(() => {});
+      await db.collection('services').drop().catch(() => {});
+      await db.collection('customerprofiles').drop().catch(() => {});
+      await db.collection('taskerprofiles').drop().catch(() => {});
+      console.log('🗑️  Dropped existing collections and indexes');
+    }
 
     // Create Admin User
     const admin = await User.create({

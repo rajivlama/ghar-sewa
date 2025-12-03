@@ -73,8 +73,11 @@ const taskerProfileSchema = new Schema<ITaskerProfile>(
   }
 );
 
-// Index for searching taskers
-taskerProfileSchema.index({ skills: 1, serviceAreas: 1, isAvailable: 1 });
+// Indexes for searching taskers
+// Note: MongoDB doesn't allow compound indexes on parallel arrays (skills and serviceAreas)
+// So we create separate indexes
+taskerProfileSchema.index({ skills: 1, isAvailable: 1 });
+taskerProfileSchema.index({ serviceAreas: 1, isAvailable: 1 });
 
 const TaskerProfile = models.TaskerProfile || model<ITaskerProfile>('TaskerProfile', taskerProfileSchema);
 

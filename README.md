@@ -69,7 +69,13 @@ npm install
 
 ### 3. Environment Setup
 
-Create a `.env.local` file in the root directory:
+Copy the `.env.example` file to `.env.local` and update the values:
+
+```bash
+cp .env.example .env.local
+```
+
+Then edit `.env.local` with your actual values:
 
 ```env
 # MongoDB
