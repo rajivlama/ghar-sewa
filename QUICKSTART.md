@@ -264,3 +264,4 @@ All environment variables are in `.env.local`. Key ones:
 
 If you encounter any issues, check the full README.md or the troubleshooting section above.
 
+

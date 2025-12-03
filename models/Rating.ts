@@ -42,3 +42,4 @@ const Rating = models.Rating || model<IRating>('Rating', ratingSchema);
 
 export default Rating;
 
+

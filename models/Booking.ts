@@ -85,3 +85,4 @@ const Booking = models.Booking || model<IBooking>('Booking', bookingSchema);
 
 export default Booking;
 
+

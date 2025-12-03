@@ -128,3 +128,4 @@ export function isBookingEditable(scheduledDate: Date): boolean {
   return hoursUntil > 24;
 }
 
+
